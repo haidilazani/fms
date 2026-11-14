@@ -1,0 +1,36 @@
+{
+  "name": "fms-system",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI-Enabled Financial Management System (implementation of the FMS thesis proposal)",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "start": "node scripts/dev.mjs --prod",
+    "db": "node scripts/db.mjs start",
+    "db:migrate": "node scripts/db.mjs migrate",
+    "db:seed": "node scripts/db.mjs seed",
+    "db:reset": "node scripts/db.mjs reset",
+    "db:info": "node scripts/db.mjs info",
+    "db:sql": "node scripts/db.mjs sql",
+    "test": "npm run test:db && npm run test:api",
+    "test:db": "node --test database/tests/",
+    "test:api": "node --test --test-concurrency=1 apps/api/test/",
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web"
+  },
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "embedded-postgres": "^18.4.0-beta.17",
+    "pg": "^8.23.1"
+  },
+  "allowScripts": {
+    "@embedded-postgres/darwin-arm64@18.4.0-beta.17": true
+  }
+}

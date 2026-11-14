@@ -1,0 +1,147 @@
+{
+  "permissions": [
+    { "key": "gl.account.read",     "module": "General ledger", "label": "View chart of accounts and periods" },
+    { "key": "gl.account.manage",   "module": "General ledger", "label": "Create and edit accounts" },
+    { "key": "gl.journal.read",     "module": "General ledger", "label": "View journal entries" },
+    { "key": "gl.journal.create",   "module": "General ledger", "label": "Create draft journal entries" },
+    { "key": "gl.journal.post",     "module": "General ledger", "label": "Post journal entries", "limit": true },
+    { "key": "gl.journal.reverse",  "module": "General ledger", "label": "Reverse posted entries" },
+    { "key": "gl.period.manage",    "module": "General ledger", "label": "Open, soft-close and hard-close periods" },
+    { "key": "gl.period.override",  "module": "General ledger", "label": "Post into soft-closed periods" },
+    { "key": "gl.fx.manage",        "module": "General ledger", "label": "Maintain exchange rates" },
+
+    { "key": "contact.read",        "module": "Contacts", "label": "View customers and suppliers" },
+    { "key": "contact.manage",      "module": "Contacts", "label": "Create and edit customers and suppliers (vendor master)" },
+
+    { "key": "ap.bill.read",        "module": "Accounts payable", "label": "View supplier bills" },
+    { "key": "ap.bill.create",      "module": "Accounts payable", "label": "Capture bills, upload documents, submit for approval" },
+    { "key": "ap.bill.approve",     "module": "Accounts payable", "label": "Approve or reject bills", "limit": true },
+    { "key": "ap.bill.post",        "module": "Accounts payable", "label": "Post approved bills to the ledger", "limit": true },
+    { "key": "ap.bill.void",        "module": "Accounts payable", "label": "Void posted bills (reversal entry)" },
+    { "key": "ap.payment.create",   "module": "Accounts payable", "label": "Record supplier payments", "limit": true },
+
+    { "key": "ar.invoice.read",     "module": "Accounts receivable", "label": "View customer invoices" },
+    { "key": "ar.invoice.create",   "module": "Accounts receivable", "label": "Draft invoices and submit for approval" },
+    { "key": "ar.invoice.approve",  "module": "Accounts receivable", "label": "Approve or reject invoices", "limit": true },
+    { "key": "ar.invoice.post",     "module": "Accounts receivable", "label": "Issue (post) approved invoices" },
+    { "key": "ar.invoice.void",     "module": "Accounts receivable", "label": "Void issued invoices" },
+    { "key": "ar.payment.record",   "module": "Accounts receivable", "label": "Record customer receipts" },
+
+    { "key": "bank.read",           "module": "Banking", "label": "View bank accounts and statement lines" },
+    { "key": "bank.manage",         "module": "Banking", "label": "Create and edit bank accounts" },
+    { "key": "bank.import",         "module": "Banking", "label": "Import bank statements (CSV, OFX, camt.053)" },
+    { "key": "recon.manage",        "module": "Banking", "label": "Run matching, confirm or reject matches, book bank lines" },
+
+    { "key": "expense.create",      "module": "Expenses", "label": "Submit own expense claims" },
+    { "key": "expense.read.all",    "module": "Expenses", "label": "View all staff claims" },
+    { "key": "expense.approve",     "module": "Expenses", "label": "Approve or reject claims", "limit": true },
+    { "key": "expense.reimburse",   "module": "Expenses", "label": "Reimburse approved claims" },
+
+    { "key": "budget.read",         "module": "Planning", "label": "View budgets and budget vs actual" },
+    { "key": "budget.manage",       "module": "Planning", "label": "Create and publish budgets" },
+    { "key": "forecast.read",       "module": "Planning", "label": "View cash-flow forecasts" },
+
+    { "key": "tax.read",            "module": "Tax & e-invoicing", "label": "View tax codes and e-invoice submissions" },
+    { "key": "tax.manage",          "module": "Tax & e-invoicing", "label": "Maintain tax codes" },
+    { "key": "einvoice.submit",     "module": "Tax & e-invoicing", "label": "Validate and submit e-invoices (MyInvois)" },
+
+    { "key": "report.read",         "module": "Reporting", "label": "Financial statements, ageing, drill-down" },
+
+    { "key": "ai.review",           "module": "AI", "label": "Accept, correct or reject AI suggestions and alerts" },
+    { "key": "ai.decision.read",    "module": "AI", "label": "View the AI decision log" },
+    { "key": "ai.model.read",       "module": "AI", "label": "View model registry, model cards and monitoring" },
+    { "key": "ai.model.manage",     "module": "AI", "label": "Train models, promote to production, set thresholds" },
+    { "key": "assistant.use",       "module": "AI", "label": "Ask the finance assistant" },
+
+    { "key": "audit.read",          "module": "Audit", "label": "View the audit log" },
+    { "key": "audit.verify",        "module": "Audit", "label": "Verify the audit hash chain" },
+    { "key": "audit.export",        "module": "Audit", "label": "Export audit evidence packs" },
+
+    { "key": "user.read",           "module": "Administration", "label": "View users and their roles" },
+    { "key": "user.manage",         "module": "Administration", "label": "Create, disable users and assign roles" },
+    { "key": "role.manage",         "module": "Administration", "label": "Define roles, permissions and limits" },
+    { "key": "org.manage",          "module": "Administration", "label": "Organisation settings, AI thresholds, policies, SoD rules" },
+    { "key": "webhook.manage",      "module": "Administration", "label": "Manage webhook endpoints" },
+
+    { "key": "db.explorer.read",    "module": "Database", "label": "Browse database tables and schema" },
+    { "key": "db.explorer.query",   "module": "Database", "label": "Run read-only SQL" }
+  ],
+  "roles": [
+    {
+      "name": "owner", "display_name": "Business owner / CFO",
+      "description": "Cash visibility, approvals, KPIs and forecasts; manages users.",
+      "permissions": ["gl.account.read", "gl.journal.read", "gl.journal.create", "gl.journal.post", "gl.journal.reverse",
+        "gl.period.manage", "gl.period.override", "contact.read", "ap.bill.read", "ap.bill.approve", "ap.payment.create",
+        "ar.invoice.read", "ar.invoice.approve", "ar.payment.record", "bank.read", "expense.read.all", "expense.approve",
+        "budget.read", "budget.manage", "forecast.read", "tax.read", "report.read", "ai.review", "ai.decision.read",
+        "ai.model.read", "assistant.use", "audit.read", "audit.verify", "user.read", "user.manage", "db.explorer.read"],
+      "limits": {}
+    },
+    {
+      "name": "accountant", "display_name": "Accountant / bookkeeper",
+      "description": "Accurate, fast posting and reconciliation; reviews AI suggestions.",
+      "permissions": ["gl.account.read", "gl.account.manage", "gl.journal.read", "gl.journal.create", "gl.journal.post",
+        "gl.journal.reverse", "gl.period.manage", "gl.period.override", "gl.fx.manage", "contact.read",
+        "ap.bill.read", "ap.bill.create", "ap.bill.approve", "ap.bill.post", "ap.bill.void", "ap.payment.create",
+        "ar.invoice.read", "ar.invoice.create", "ar.invoice.approve", "ar.invoice.post", "ar.invoice.void", "ar.payment.record",
+        "bank.read", "bank.manage", "bank.import", "recon.manage", "expense.create", "expense.read.all", "expense.approve",
+        "expense.reimburse", "budget.read", "budget.manage", "forecast.read", "tax.read", "tax.manage", "einvoice.submit",
+        "report.read", "ai.review", "ai.decision.read", "assistant.use", "audit.read"],
+      "limits": { "gl.journal.post": 100000, "ap.bill.approve": 50000, "ap.payment.create": 50000, "ar.invoice.approve": 200000, "expense.approve": 5000 }
+    },
+    {
+      "name": "clerk", "display_name": "AP/AR clerk",
+      "description": "Captures bills and invoices, submits for approval; posting only below threshold.",
+      "permissions": ["contact.read", "contact.manage", "ap.bill.read", "ap.bill.create", "ap.bill.post",
+        "ar.invoice.read", "ar.invoice.create", "bank.read", "bank.import", "expense.create", "tax.read", "ai.review", "assistant.use"],
+      "limits": { "ap.bill.post": 5000 }
+    },
+    {
+      "name": "employee", "display_name": "Employee",
+      "description": "Submits expense claims and sees their own status.",
+      "permissions": ["expense.create"],
+      "limits": {}
+    },
+    {
+      "name": "auditor", "display_name": "External auditor",
+      "description": "Read-only access to ledger, audit log and AI decision log.",
+      "permissions": ["gl.account.read", "gl.journal.read", "contact.read", "ap.bill.read", "ar.invoice.read", "bank.read",
+        "expense.read.all", "budget.read", "forecast.read", "tax.read", "report.read", "ai.decision.read", "ai.model.read",
+        "audit.read", "audit.verify", "audit.export", "user.read", "db.explorer.read", "db.explorer.query"],
+      "limits": {}
+    },
+    {
+      "name": "admin", "display_name": "System administrator",
+      "description": "Roles, integrations and settings; no access to edit posted data.",
+      "permissions": ["user.read", "user.manage", "role.manage", "org.manage", "webhook.manage", "audit.read",
+        "db.explorer.read", "db.explorer.query"],
+      "limits": {}
+    },
+    {
+      "name": "ml_steward", "display_name": "ML steward",
+      "description": "Model registry, thresholds and drift monitoring; no raw PII beyond need.",
+      "permissions": ["ai.model.read", "ai.model.manage", "ai.decision.read", "forecast.read"],
+      "limits": {}
+    }
+  ],
+  "sod_rules": [
+    { "code": "SOD-D1", "kind": "dynamic", "name": "Maker-checker on bills and invoices",
+      "description": "The user who created or submitted a bill or invoice cannot approve or reject it.", "config": {} },
+    { "code": "SOD-D2", "kind": "dynamic", "name": "No self-approval of expense claims",
+      "description": "A claimant cannot approve their own expense claim (also enforced by a database CHECK).", "config": {} },
+    { "code": "SOD-D3", "kind": "dynamic", "name": "Approval separated from payment",
+      "description": "The user who approved a bill cannot record its payment.", "config": {} },
+    { "code": "SOD-D4", "kind": "dynamic", "name": "Four-eyes on large manual journals",
+      "description": "Manual journals above the threshold must be posted by someone other than their creator.", "config": { "threshold": 20000 } },
+    { "code": "SOD-D5", "kind": "dynamic", "name": "Human confirmation of AI matches",
+      "description": "Reconciliation matches proposed by the model are only effective after a named user confirms them.", "config": {} },
+    { "code": "SOD-S1", "kind": "static", "name": "Administration vs. posting",
+      "description": "Defining roles and posting journals should not sit with the same person.", "config": { "conflicts": ["role.manage", "gl.journal.post"] } },
+    { "code": "SOD-S2", "kind": "static", "name": "Vendor master vs. payments",
+      "description": "Maintaining suppliers and paying them is a classic fraud combination.", "config": { "conflicts": ["contact.manage", "ap.payment.create"] } },
+    { "code": "SOD-S3", "kind": "static", "name": "Model governance vs. labelling",
+      "description": "Whoever promotes models should not also produce the feedback labels used to train them.", "config": { "conflicts": ["ai.model.manage", "ai.review"] } },
+    { "code": "SOD-S4", "kind": "static", "name": "Audit independence",
+      "description": "Audit evidence export and journal creation should not be combined.", "config": { "conflicts": ["audit.export", "gl.journal.create"] } }
+  ]
+}

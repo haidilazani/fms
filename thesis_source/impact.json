@@ -1,0 +1,78 @@
+{
+  "hours_total": [
+    534.0,
+    422.0,
+    303.0,
+    260.7,
+    173.2,
+    129.2
+  ],
+  "reduction_pct": [
+    0.0,
+    20.973782771535575,
+    43.25842696629213,
+    51.17977528089887,
+    67.56554307116104,
+    75.80524344569288
+  ],
+  "H": [
+    {
+      "Invoice processing": 250.0,
+      "Bank reconciliation": 150.0,
+      "Transaction categorisation": 50.0,
+      "Month-end close & reporting": 40,
+      "Exception / fraud review": 20,
+      "Budget & forecast prep": 24
+    },
+    {
+      "Invoice processing": 150.0,
+      "Bank reconciliation": 150.0,
+      "Transaction categorisation": 50.0,
+      "Month-end close & reporting": 28,
+      "Exception / fraud review": 20,
+      "Budget & forecast prep": 24
+    },
+    {
+      "Invoice processing": 150.0,
+      "Bank reconciliation": 31.0,
+      "Transaction categorisation": 50.0,
+      "Month-end close & reporting": 28,
+      "Exception / fraud review": 20,
+      "Budget & forecast prep": 24
+    },
+    {
+      "Invoice processing": 150.0,
+      "Bank reconciliation": 31.0,
+      "Transaction categorisation": 7.7,
+      "Month-end close & reporting": 28,
+      "Exception / fraud review": 20,
+      "Budget & forecast prep": 24
+    },
+    {
+      "Invoice processing": 62.5,
+      "Bank reconciliation": 31.0,
+      "Transaction categorisation": 7.7,
+      "Month-end close & reporting": 28,
+      "Exception / fraud review": 20,
+      "Budget & forecast prep": 24
+    },
+    {
+      "Invoice processing": 62.5,
+      "Bank reconciliation": 31.0,
+      "Transaction categorisation": 7.7,
+      "Month-end close & reporting": 12,
+      "Exception / fraud review": 8,
+      "Budget & forecast prep": 8
+    }
+  ],
+  "sens": {
+    "50": 37.90262172284644,
+    "70": 53.06367041198502
+  },
+  "inv_saving_1000": 162000.0,
+  "breakeven": {
+    "USD 49 / mo, +25 tenants/mo": 59,
+    "USD 99 / mo, +25 tenants/mo": 37,
+    "USD 99 / mo, +50 tenants/mo": 25
+  }
+}
